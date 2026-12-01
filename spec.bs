@@ -2088,7 +2088,9 @@ partial interface EventTarget {
             1. If |subscriber|'s [=Subscriber/subscription controller=]'s [=AbortController/signal=]
                is [=AbortSignal/aborted=], abort these steps.
 
-            1. Let |steps| be the following steps, given |event|:
+            1. Let |steps| be the following steps, given |eventJsValue|:
+
+               1. Let |event| be |eventJsValue|, [=converted to an IDL value=] of type {{Event}}.
 
                1. Run the [=observable event listener invoke algorithm=] given |subscriber| and
                   |event|.
