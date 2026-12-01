@@ -598,11 +598,23 @@ An <dfn>internal observer</dfn> is a [=struct=] with the following [=struct/item
        1. If |subscriber|'s [=Subscriber/subscription controller=]'s [=AbortController/signal=] is
           [=AbortSignal/aborted=], then return.
 
+       1. Let |relevantSettings| be |subscriber|'s [=relevant settings object=].
+
+       1. Let |incumbentSettings| be the [=incumbent settings object=].
+
        1. [=AbortSignal/add|Add the following abort algorithm=] to |subscriber|'s
           [=Subscriber/subscription controller=]'s [=AbortController/signal=]:
 
+          1. [=Prepare to run script=] with |relevantSettings|.
+
+          1. [=Prepare to run a callback=] with |incumbentSettings|.
+
           1. Run [$AsyncIteratorClose$](|iteratorRecord|, [=NormalCompletion=](|subscriber|'s
              [=Subscriber/subscription controller=]'s [=AbortSignal/abort reason=])).
+
+          1. [=Clean up after running a callback=] with |incumbentSettings|.
+
+          1. [=Clean up after running script=] with |relevantSettings|.
 
        1. Run |nextAlgorithm| given |subscriber| and |iteratorRecord|.
 
@@ -629,10 +641,22 @@ An <dfn>internal observer</dfn> is a [=struct=] with the following [=struct/item
          1. If |subscriber|'s [=Subscriber/subscription controller=]'s [=AbortController/signal=] is
             [=AbortSignal/aborted=], then return.
 
+         1. Let |relevantSettings| be |subscriber|'s [=relevant settings object=].
+
+         1. Let |incumbentSettings| be the [=incumbent settings object=].
+
          1. [=AbortSignal/add|Add the following abort algorithm=] to |subscriber|'s
             [=Subscriber/subscription controller=]'s [=AbortController/signal=]:
 
+            1. [=Prepare to run script=] with |relevantSettings|.
+
+            1. [=Prepare to run a callback=] with |incumbentSettings|.
+
             1. Run [$IteratorClose$](|iteratorRecord|, [=NormalCompletion=](UNUSED)).
+
+            1. [=Clean up after running a callback=] with |incumbentSettings|.
+
+            1. [=Clean up after running script=] with |relevantSettings|.
 
          1. [=iteration/While=] true:
 
@@ -2064,6 +2088,21 @@ partial interface EventTarget {
             1. If |subscriber|'s [=Subscriber/subscription controller=]'s [=AbortController/signal=]
                is [=AbortSignal/aborted=], abort these steps.
 
+            1. Let |steps| be the following steps, given |eventJsValue|:
+
+               1. Let |event| be |eventJsValue|, [=converted to an IDL value=] of type {{Event}}.
+
+               1. Run the [=observable event listener invoke algorithm=] given |subscriber| and
+                  |event|.
+
+               1. Return undefined.
+
+            1. Let |function| be [$CreateBuiltinFunction$](|steps|, 1, "", «», |subscriber|'s
+               [=relevant realm=]).
+
+            1. Let |callback| be an {{EventListener}} that represents a reference to |function|,
+               with [=callback context=] equal to the [=incumbent settings object=].
+
             1. [=Add an event listener=] with |event target| and an [=event listener=] defined as
                follows:
 
@@ -2071,10 +2110,7 @@ partial interface EventTarget {
                :: |type|
 
                : [=event listener/callback=]
-               :: The result of creating a new Web IDL {{EventListener}} instance representing a
-                  reference to a function of one argument of type {{Event}} |event|. This function
-                  executes the [=observable event listener invoke algorithm=] given |subscriber| and
-                  |event|.
+               :: |callback|
 
                : [=event listener/capture=]
                :: |options|'s {{ObservableEventListenerOptions/capture}}
