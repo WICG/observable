@@ -632,7 +632,20 @@ An <dfn>internal observer</dfn> is a [=struct=] with the following [=struct/item
          1. [=AbortSignal/add|Add the following abort algorithm=] to |subscriber|'s
             [=Subscriber/subscription controller=]'s [=AbortController/signal=]:
 
-            1. Run [$IteratorClose$](|iteratorRecord|, [=NormalCompletion=](UNUSED)).
+            1. Let |closeResult| be [$IteratorClose$](|iteratorRecord|,
+               [=NormalCompletion=](UNUSED)).
+
+            1. If |closeResult| is a [=throw completion=], then [=report an exception=] with
+               |closeResult|'s \[[Value]] and |subscriber|'s [=relevant global object=].
+
+               Note: An abort algorithm has no caller to propagate an exception to. It can run
+               synchronously in response to anything that aborts |subscriber|'s
+               [=Subscriber/subscription controller=]'s [=AbortController/signal=], including
+               internal consumers (an operator like {{Observable/takeUntil()}} completing in
+               response to an event, for example) with script from an unrelated [=realm=] on the
+               stack. Rethrowing would surface the exception to that script, so it is instead
+               reported to |subscriber|'s [=relevant global object=], like any other error that
+               has no observer to receive it.
 
          1. [=iteration/While=] true:
 
