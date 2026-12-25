@@ -2034,7 +2034,7 @@ For now, see
        :: [=Reject=] |p| with the passed in <var ignore>error</var>.
 
        : [=internal observer/complete steps=]
-       :: 1. If |accumulator| is not "<code>unset</code>", then [=resolve=] |p| with |accumulator|.
+       :: 1. If |accumulator| is not uninitialized, then [=resolve=] |p| with |accumulator|.
 
           Otherwise, [=reject=] |p| with a {{TypeError}}.
 
