@@ -1757,7 +1757,8 @@ For now, see
              "`rethrow`"; let |passed| be the returned value.
 
              If <a spec=webidl lt="an exception was thrown">an exception |E| was thrown</a>, then
-             [=reject=] |p| with |E|, and [=AbortController/signal abort=] |controller| with |E|.
+             [=reject=] |p| with |E|, [=AbortController/signal abort=] |controller| with |E|, and
+             abort these steps.
 
          1. Set |idx| to |idx| + 1.
 
@@ -1905,7 +1906,8 @@ For now, see
              |passed| be the returned value.
 
              If <a spec=webidl lt="an exception was thrown">an exception |E| was thrown</a>, then
-             [=reject=] |p| with |E|, and [=AbortController/signal abort=] |controller| with |E|.
+             [=reject=] |p| with |E|, [=AbortController/signal abort=] |controller| with |E|, and
+             abort these steps.
 
          1. Set |idx| to |idx| + 1.
 
@@ -1958,7 +1960,8 @@ For now, see
              "`rethrow`"; let |passed| be the returned value.
 
              If <a spec=webidl lt="an exception was thrown">an exception |E| was thrown</a>, then
-             [=reject=] |p| with |E|, and [=AbortController/signal abort=] |controller| with |E|.
+             [=reject=] |p| with |E|, [=AbortController/signal abort=] |controller| with |E|, and
+             abort these steps.
 
          1. Set |idx| to |idx| + 1.
 
@@ -2024,7 +2027,8 @@ For now, see
              |result| be the returned value.
 
              If <a spec=webidl lt="an exception was thrown">an exception |E| was thrown</a>, then
-             [=reject=] |p| with |E|, and [=AbortController/signal abort=] |controller| with |E|.
+             [=reject=] |p| with |E|, [=AbortController/signal abort=] |controller| with |E|, and
+             abort these steps.
 
           1. Set |idx| to |idx| + 1.
 
