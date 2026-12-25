@@ -1417,12 +1417,18 @@ For now, see
 
           Note: The result of this is that |sourceObservable| is never subscribed to.
 
-       1. If |abort callback| is not null, then [=AbortSignal/add|add the following abort
-          algorithm=] to |subscriber|'s [=Subscriber/subscription controller=]'s
-          [=AbortController/signal=]:
+       1. Let |abort algorithm| be null.
 
-          1. [=Invoke=] |abort callback| with «|subscriber|'s [=Subscriber/subscription
-             controller=]'s [=AbortController/signal=]'s [=AbortSignal/abort reason=]» and "`report`".
+       1. If |abort callback| is not null, then:
+
+          1. Set |abort algorithm| to the following steps:
+
+             1. [=Invoke=] |abort callback| with «|subscriber|'s [=Subscriber/subscription
+                controller=]'s [=AbortController/signal=]'s [=AbortSignal/abort reason=]» and
+                "`report`".
+
+          1. [=AbortSignal/Add=] |abort algorithm| to |subscriber|'s [=Subscriber/subscription
+             controller=]'s [=AbortController/signal=].
 
        1. Let |sourceObserver| be a new [=internal observer=], initialized as follows:
 
@@ -1433,8 +1439,9 @@ For now, see
                 If <a spec=webidl lt="an exception was thrown">an exception |E| was thrown</a>,
                 then:
 
-                  1. [=AbortSignal/Remove=] |abort callback| from |subscriber|'s
-                     [=Subscriber/subscription controller=]'s [=AbortController/signal=].
+                  1. If |abort algorithm| is not null, [=AbortSignal/Remove=] |abort algorithm|
+                     from |subscriber|'s [=Subscriber/subscription controller=]'s
+                     [=AbortController/signal=].
 
                      Note: This step is important, because the |abort callback| is only meant to be
                      called for *consumer-initiated* unsubscriptions. When the producer terminates
@@ -1453,8 +1460,8 @@ For now, see
              1. Run |subscriber|'s {{Subscriber/next()}} method with the passed in |value|.
 
           : [=internal observer/error steps=]
-          :: 1. [=AbortSignal/Remove=] |abort callback| from |subscriber|'s
-                [=Subscriber/subscription controller=]'s [=AbortController/signal=].
+          :: 1. If |abort algorithm| is not null, [=AbortSignal/Remove=] |abort algorithm| from
+                |subscriber|'s [=Subscriber/subscription controller=]'s [=AbortController/signal=].
 
              1. If |error callback| is not null, then [=invoke=] |error callback| with «the passed
                 in |error|» and "`rethrow`".
@@ -1465,8 +1472,8 @@ For now, see
              1. Run |subscriber|'s {{Subscriber/error()}} method, given the passed in |error|.
 
           : [=internal observer/complete steps=]
-          :: 1. [=AbortSignal/Remove=] |abort callback| from |subscriber|'s
-                [=Subscriber/subscription controller=]'s [=AbortController/signal=].
+          :: 1. If |abort algorithm| is not null, [=AbortSignal/Remove=] |abort algorithm| from
+                |subscriber|'s [=Subscriber/subscription controller=]'s [=AbortController/signal=].
 
              1. If |complete callback| is not null, then [=invoke=] |complete callback| with «»
                 and "`rethrow`".
