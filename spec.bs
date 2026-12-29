@@ -1114,7 +1114,7 @@ For now, see
 
        1. Let |idx| be an {{unsigned long long}}, initially 0.
 
-       1. Let |outerSubscriptionHasCompleted| to a [=boolean=], initially false.
+       1. Let |outerSubscriptionHasCompleted| be a [=boolean=], initially false.
 
        1. Let |queue| be a new [=list=] of {{any}} values, initially empty.
 
@@ -1214,11 +1214,12 @@ For now, see
         : [=internal observer/complete steps=]
         :: 1. If |queue| is not empty, then:
 
-              1. Let |nextValue| be the first item in |queue|; [=list/remove=] remove this item from
+              1. Let |nextValue| be the first item in |queue|; [=list/remove=] this item from
                  |queue|.
 
               1. Run [=flatmap process next value steps=] given |nextValue|, |subscriber|, |mapper|,
-                 and <b>references</b> to |queue| and |activeInnerSubscription|.
+                 and <b>references</b> to |queue|, |activeInnerSubscription|,
+                 |outerSubscriptionHasCompleted|, and |idx|.
 
            1. Otherwise:
 
@@ -1226,7 +1227,7 @@ For now, see
 
                  Note: Because |activeInnerSubscription| is a reference, this has the effect of
                  ensuring that all subsequent values emitted from the "outer" {{Observable}} (called
-                 <var ignore>sourceObservable</var>.
+                 <var ignore>sourceObservable</var>) are processed correctly.
 
               1. If |outerSubscriptionHasCompleted| is true, run |subscriber|'s
                  {{Subscriber/complete()}} method.
