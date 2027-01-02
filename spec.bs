@@ -180,13 +180,13 @@ interface Subscriber {
 Each {{Subscriber}} has an [=ordered set=] of <dfn for=Subscriber>internal observers</dfn>,
 initially empty.
 
-Each {{Subscriber}} has a <dfn for=Subscriber>teardown callbacks</dfn>, which is a [=list=] of
+Each {{Subscriber}} has <dfn for=Subscriber>teardown callbacks</dfn>, a [=list=] of
 {{VoidFunction}}s, initially empty.
 
 Each {{Subscriber}} has a <dfn for=Subscriber>subscription controller</dfn>, which is an
 {{AbortController}}.
 
-Each {{Subscriber}} has a <dfn for=Subscriber>active</dfn> boolean, initially true.
+Each {{Subscriber}} has an <dfn for=Subscriber>active</dfn> boolean, initially true.
 
 Note: This is a bookkeeping variable to ensure that a {{Subscriber}} never calls any of the
 callbacks it owns after it has been [=close a subscription|closed=].
