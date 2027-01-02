@@ -602,7 +602,7 @@ An <dfn>internal observer</dfn> is a [=struct=] with the following [=struct/item
           [=Subscriber/subscription controller=]'s [=AbortController/signal=]:
 
           1. Run [$AsyncIteratorClose$](|iteratorRecord|, [=NormalCompletion=](|subscriber|'s
-             [=Subscriber/subscription controller=]'s [=AbortSignal/abort reason=])).
+             [=Subscriber/subscription controller=]'s [=AbortController/signal=]'s [=AbortSignal/abort reason=])).
 
        1. Run |nextAlgorithm| given |subscriber| and |iteratorRecord|.
 
