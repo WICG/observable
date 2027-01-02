@@ -487,7 +487,7 @@ An <dfn>internal observer</dfn> is a [=struct=] with the following [=struct/item
   To <dfn for=Observable>convert to an Observable</dfn> an {{any}} |value|, run these steps:
 
   Note: We split this algorithm out from the Web IDL {{Observable/from()}} method, so that spec
-  prose can <a for=Observable lt="convert to an observable">convert</a> values to without going
+  prose can <a for=Observable lt="convert to an observable">convert</a> values to {{Observable}}s without going
   through the Web IDL bindings.
 
     1. If [$Type$](|value|) is not [=Object=], [=exception/throw=] a {{TypeError}}.
@@ -507,7 +507,7 @@ An <dfn>internal observer</dfn> is a [=struct=] with the following [=struct/item
        implemented, (b) an iterator protocol is implemented, but isn't callable or its getter
        throws. [$GetMethod$] lets us ONLY throw in the latter case.
 
-    1. If |asyncIteratorMethod|'s is undefined or null, then jump to the step labeled <a
+    1. If |asyncIteratorMethod| is undefined or null, then jump to the step labeled <a
        href=#from-iterable-conversion>From iterable</a>.
 
     1. Let |nextAlgorithm| be the following steps, given a {{Subscriber}} |subscriber| and an
@@ -656,7 +656,7 @@ An <dfn>internal observer</dfn> is a [=struct=] with the following [=struct/item
             1. If |next| is a [=throw completion=], then run |subscriber|'s {{Subscriber/error()}}
                method, given |next|'s \[[Value]], and [=iteration/break=].
 
-            1. Set |next| to [=!=] to |next|.
+            1. Set |next| to [=!=] |next|.
 
             1. If |next| is done, then:
 
